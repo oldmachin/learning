@@ -69,22 +69,23 @@
         "    def __init(self, vocab_size, d_model):\n",
         "        super().__init__()\n",
         "        self.embedding = nn.Embedding(vocab_size, d_model)\n",
-        "        self.attention = nn.MultiheadAttention(d_model, 2)\n",
+        "        self.attention = nn.MultiAttention(d_model, 2)\n",
         "        self.lm_head = nn.Linear(D, vocab_size, bias=True)\n",
         "        self.optimizer = torch.optim.Adam(self.parameters())\n",
         "\n",
         "    def forward(self, x: torch.Tensor):\n",
         "        return self.lm_head(self.attention(self.embedding(x)))\n",
         "\n",
-        "    def training_step(self, x, y, criterion=nn.CrossEntropyLoss()):\n",
-        "        for idx in [1..x.size(0) - 1]:\n",
+        "    def training_step(self, x, criterion=nn.CrossEntropyLoss()):\n",
+        "        for idx in range(1..x.size(0)):\n",
         "            inputs = x[:idx]\n",
         "            mask = (torch.arange(vocab_size) == token_ids[idx])\n",
         "            targets = torch.ones([vocab_size]).masked_fill(~mask, 0.0)\n",
-        "            logits = self.forward(inputs)\n",
+        "            logits = self.forward(inputs)[-1]\n",
         "            loss = criterion(logits, targets)\n",
         "            loss.backward()\n",
-        ""
+        "            self.optimizer.step()\n",
+        "            optimizer.zero_grad()"
       ],
       "metadata": {
         "id": "vQkVc3Yr-ygB"
