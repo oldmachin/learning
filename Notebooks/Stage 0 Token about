@@ -50,7 +50,46 @@
       "metadata": {
         "id": "OLComQyvCIJ7"
       },
-      "execution_count": 18,
+      "execution_count": 22,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import torch\n",
+        "import torch.nn as nn\n",
+        "\n",
+        "vocab_size = len(vocab)\n",
+        "D = 8\n",
+        "\n",
+        "token_ids = encode(\"i love machine learning\", vocab)\n",
+        "x = torch.tensor(token_ids)\n",
+        "\n",
+        "class TransformerLLM(nn.Module):\n",
+        "    def __init(self, vocab_size, d_model):\n",
+        "        super().__init__()\n",
+        "        self.embedding = nn.Embedding(vocab_size, d_model)\n",
+        "        self.attention = nn.MultiheadAttention(d_model, 2)\n",
+        "        self.lm_head = nn.Linear(D, vocab_size, bias=True)\n",
+        "        self.optimizer = torch.optim.Adam(self.parameters())\n",
+        "\n",
+        "    def forward(self, x: torch.Tensor):\n",
+        "        return self.lm_head(self.attention(self.embedding(x)))\n",
+        "\n",
+        "    def training_step(self, x, y, criterion=nn.CrossEntropyLoss()):\n",
+        "        for idx in [1..x.size(0) - 1]:\n",
+        "            inputs = x[:idx]\n",
+        "            mask = (torch.arange(vocab_size) == token_ids[idx])\n",
+        "            targets = torch.ones([vocab_size]).masked_fill(~mask, 0.0)\n",
+        "            logits = self.forward(inputs)\n",
+        "            loss = criterion(logits, targets)\n",
+        "            loss.backward()\n",
+        ""
+      ],
+      "metadata": {
+        "id": "vQkVc3Yr-ygB"
+      },
+      "execution_count": 40,
       "outputs": []
     }
   ]
