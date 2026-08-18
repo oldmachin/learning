@@ -1,0 +1,57 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/oldmachin/learning/blob/main/Notebooks/Stage%200%20Token%20about\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "corpus = [\n",
+        "    \"i love machine learning\",\n",
+        "    \"i love deep learning\",\n",
+        "    \"machine learning is interesting\"\n",
+        "]\n",
+        "\n",
+        "def collect_word(corpus):\n",
+        "    return list({word.lower() for s in corpus for word in s.split()}) + [\"<pad>\", \"<unk>\"]\n",
+        "\n",
+        "words = collect_word(corpus)\n",
+        "vocab = {word: idx for idx, word in enumerate(sorted(words))}\n",
+        "vocab_reverse = {idx: word for word, idx in enumerate(sorted(words))}\n",
+        "\n",
+        "def encode(sentence, vocab):\n",
+        "    return [vocab.get(s, vocab[\"<unk>\"]) for s in sentence.lower().split()]\n",
+        "\n",
+        "def decode(token_ids, vocab_reverse):\n",
+        "    return [vocab_reverse[token_id] for token_id in token_ids]"
+      ],
+      "metadata": {
+        "id": "OLComQyvCIJ7"
+      },
+      "execution_count": 18,
+      "outputs": []
+    }
+  ]
+}
